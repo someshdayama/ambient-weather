@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import WeatherIcon from './WeatherIcon';
 import { parseLocalTime, formatClock, toTemp } from '../utils/weatherUtils';
 
@@ -124,7 +124,7 @@ const HourlyChart = ({ hourlyData, dailyData, unit, currentTime }) => {
                     ))}
 
                     <path d={area} fill="url(#hourlyArea)" />
-                    <motion.path
+                    <m.path
                         d={line}
                         fill="none"
                         stroke="#ffffff"

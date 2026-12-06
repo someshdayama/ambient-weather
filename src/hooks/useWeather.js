@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchReverseGeocode, fetchWeatherByCoords } from '../api/weatherApi';
 import { KEYS, readJSON, writeJSON } from '../utils/storage';
 
-export const FALLBACK_LOCATION = { lat: 19.076, lon: 72.8777, name: 'Mumbai' };
+const FALLBACK_LOCATION = { lat: 19.076, lon: 72.8777, name: 'Mumbai' };
 const REFRESH_MS = 15 * 60 * 1000;
 const STALE_MS = 30 * 60 * 1000;
 
@@ -110,7 +110,10 @@ export function useWeather() {
 
     // Silent refresh every 15 min, and when the tab comes back after being stale.
     useEffect(() => {
-        const id = setInterval(refresh, REFRESH_MS);
+        // Background tabs skip the timer; the visibility handler catches up on return.
+        const id = setInterval(() => {
+            if (document.visibilityState === 'visible') refresh();
+        }, REFRESH_MS);
         const onVisible = () => {
             if (document.visibilityState === 'visible' && fetchedAt && Date.now() - fetchedAt > REFRESH_MS) refresh();
         };

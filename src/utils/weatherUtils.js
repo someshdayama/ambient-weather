@@ -181,14 +181,6 @@ export const getUvAdvice = (uv) => {
     return { label: 'Extreme', advice: 'Avoid sun exposure', color: RED };
 };
 
-/** Returns feels-like comparison string */
-export const getFeelsLikeComparison = (actual, feelsLike) => {
-    const diff = Math.round(feelsLike - actual);
-    if (Math.abs(diff) <= 1) return 'Similar to actual';
-    if (diff > 0) return `Feels ${diff}° hotter`;
-    return `Feels ${Math.abs(diff)}° cooler`;
-};
-
 // ── Icons: day/night aware ───────────────────────────────────────────────────
 /** Lucide icon name for a weather code; clear/partly-cloudy switch to night variants. */
 export const getIconName = (code, isDay = 1) => {

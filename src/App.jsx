@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MapPinOff } from 'lucide-react';
-import { motion, MotionConfig } from 'framer-motion';
+import { m, LazyMotion, domAnimation, MotionConfig } from 'framer-motion';
 import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
 import WeatherParticles from './components/WeatherParticles';
@@ -47,8 +47,9 @@ function App() {
     }
 
     return (
+        <LazyMotion features={domAnimation} strict>
         <MotionConfig reducedMotion="user">
-            <motion.div
+            <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -81,8 +82,9 @@ function App() {
                         onDismiss={weather.dismissError}
                     />
                 )}
-            </motion.div>
+            </m.div>
         </MotionConfig>
+        </LazyMotion>
     );
 }
 

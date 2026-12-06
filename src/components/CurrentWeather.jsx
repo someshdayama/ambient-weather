@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Umbrella } from 'lucide-react';
 import WeatherIcon from './WeatherIcon';
 import { getNowcast, toTemp } from '../utils/weatherUtils';
@@ -18,7 +18,7 @@ const CurrentWeather = ({ current, daily, minutely, nowMs, locationName, weather
             <h2 className="hero-place">{locationName}</h2>
             <p className="hero-date t-secondary">{formattedDate} · {displayTime}</p>
 
-            <motion.div
+            <m.div
                 key={`${locationName}-${unit}`}
                 className="hero-temp"
                 initial={{ opacity: 0, y: 8 }}
@@ -27,7 +27,7 @@ const CurrentWeather = ({ current, daily, minutely, nowMs, locationName, weather
                 aria-label={`${temp} degrees ${unit === 'F' ? 'Fahrenheit' : 'Celsius'}`}
             >
                 {temp}°
-            </motion.div>
+            </m.div>
 
             <div className="hero-condition">
                 <WeatherIcon code={current.weather_code} isDay={current.is_day} size={24} strokeWidth={1.5} />

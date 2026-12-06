@@ -53,7 +53,16 @@ const Sidebar = ({ weather, unit, setUnit, favorites = [], setFavorites }) => {
         if (searchOpen) inputRef.current?.focus();
     }, [searchOpen]);
 
+    // Drop the debounce timer and any in-flight lookup so a late reply can't reopen the list.
+    const cancelPendingSearch = () => {
+        clearTimeout(searchTimeoutRef.current);
+        searchAbortRef.current?.abort();
+        searchAbortRef.current = null;
+        setIsSearching(false);
+    };
+
     const closeSearch = () => {
+        cancelPendingSearch();
         setSearchResults([]);
         setActiveIndex(-1);
         setFocused(false);
@@ -67,11 +76,10 @@ const Sidebar = ({ weather, unit, setUnit, favorites = [], setFavorites }) => {
         const query = e.target.value;
         setSearchQuery(query);
         setSearchError(null);
-        clearTimeout(searchTimeoutRef.current);
+        cancelPendingSearch();
 
         if (query.trim().length > 2) {
             searchTimeoutRef.current = setTimeout(async () => {
-                searchAbortRef.current?.abort();
                 const controller = new AbortController();
                 searchAbortRef.current = controller;
                 setIsSearching(true);
