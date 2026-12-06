@@ -1,11 +1,20 @@
 # Ambient Weather
 
-Minimal, dark weather PWA: current conditions, 24 h chart, 7-day forecast, US AQI with a
-24 h trend, rain nowcast ("rain in ~20 min"), and a map with live rain radar.
+**A fast, dark, installable weather app: live conditions, 24 h chart, 7-day forecast, air quality, a "rain in ~20 min" nowcast and a live rain-radar map. No API keys, no backend.**
 
-**Live:** https://ambientweather.netlify.app
+**Live:** <https://ambientweather.netlify.app>
 
-## Stack
+## Features
+
+- Current conditions, a 24 h chart and a 7-day forecast, with °C/°F (°F also switches wind to mph)
+- US AQI with a 24 h trend
+- Rain nowcast ("rain in ~20 min") from 15-minute precipitation data
+- Map with live rain radar and a satellite layer
+- Favourite places, GPS lookup and place search
+- Installable PWA with an offline app shell
+- Instant start: the last forecast is rendered from `localStorage` while a fresh one loads
+
+## Tech stack
 
 - React 18 + Vite 5, plain CSS (`src/index.css`)
 - [Open-Meteo](https://open-meteo.com) — forecast, `minutely_15` precipitation, air quality (`us_aqi`), geocoding. Keyless; free tier is non-commercial / fair use.
@@ -16,7 +25,7 @@ Minimal, dark weather PWA: current conditions, 24 h chart, 7-day forecast, US AQ
 
 No API keys, no backend.
 
-## Layout
+## Architecture
 
 ```
 src/
@@ -35,9 +44,10 @@ Behaviour worth knowing:
 - **Errors** never wipe good data; they show a toast with Retry. Data older than 30 min is flagged.
 - **°F mode** also switches wind to mph.
 
-## Develop
+## Run locally
 
 ```bash
+# Node 20+
 npm ci
 npm run dev       # http://localhost:5173
 npm run lint
