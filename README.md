@@ -66,4 +66,4 @@ Manual deploy from `main`:
 npm ci && npm run build && netlify deploy --prod --dir dist
 ```
 
-CI (`.github/workflows-pending/ci.yml`, to be moved to `.github/workflows/`) runs lint, tests, `npm audit --omit=dev`, build and the bundle budget on every PR and push to `main`. The same checks run locally: `npm run lint && npm test && npm audit --omit=dev && npm run build && npm run size`.
+CI (`.github/workflows/ci.yml`) runs lint, tests, `npm audit --omit=dev`, build and the bundle budget on every PR and push to `main`. The same checks run locally: `npm run lint && npm test && npm audit --omit=dev && npm run build && npm run size`.

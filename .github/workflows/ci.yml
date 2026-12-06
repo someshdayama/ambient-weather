@@ -1,7 +1,3 @@
-# PENDING: move to .github/workflows/ci.yml. The box gh token lacks the `workflow` scope,
-# so GitHub refused this file under .github/workflows/. Activate with:
-#   gh auth refresh -h github.com -s workflow && git mv .github/workflows-pending/ci.yml .github/workflows/ci.yml
-
 name: CI
 
 on:
@@ -44,9 +40,3 @@ jobs:
 
       - name: Bundle size budget
         run: npm run size
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-          retention-days: 7
