@@ -118,7 +118,7 @@ const WeatherMap = ({ lat, lon, onLocationSelect, onGpsRequest, gpsState, favori
                         {s.label}
                     </button>
                 ))}
-                <button type="button" className={`map-chip ${radarOn ? 'active' : ''}`} onClick={() => setRadarOn((v) => !v)} aria-pressed={radarOn} aria-label={radarOn && radarTime ? `Radar on, frame from ${radarTime}` : 'Rain radar'}>
+                <button type="button" className={`map-chip ${radarOn ? 'active' : ''}`} onClick={() => setRadarOn((v) => !v)} aria-pressed={radarOn}>
                     <CloudRain size={14} aria-hidden="true" /> Radar{radarOn && radarTime ? ` · ${radarTime}` : ''}
                 </button>
             </div>
