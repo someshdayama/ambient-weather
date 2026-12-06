@@ -89,7 +89,7 @@ export const AQI_BANDS = [
     { min: 51, max: 100, label: 'Moderate', color: '#fcd34d' },
     { min: 101, max: 150, label: 'Unhealthy for sensitive groups', short: 'Sensitive', color: '#f59e0b' },
     { min: 151, max: 200, label: 'Unhealthy', color: '#ef4444' },
-    { min: 201, max: 300, label: 'Very unhealthy', color: '#dc2626' },
+    { min: 201, max: 300, label: 'Very unhealthy', color: '#e5383b' },
     { min: 301, max: 500, label: 'Hazardous', color: '#b91c1c' },
 ];
 

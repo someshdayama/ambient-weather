@@ -171,7 +171,7 @@ const Sidebar = ({ weather, unit, setUnit, favorites = [], setFavorites }) => {
                                 className={`unit-toggle-btn ${unit === u ? 'active' : ''}`}
                                 onClick={() => setUnit(u)}
                                 aria-pressed={unit === u}
-                                aria-label={u === 'C' ? 'Celsius, km/h' : 'Fahrenheit, mph'}
+                                aria-label={u === 'C' ? '°C, Celsius, km/h' : '°F, Fahrenheit, mph'}
                             >
                                 °{u}
                             </button>
